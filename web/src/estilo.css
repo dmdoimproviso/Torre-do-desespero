@@ -1,0 +1,214 @@
+/* Torre: pedra ao anoitecer, latão nos andares, verdete nas ações. */
+:root {
+  --pedra: #1c2531;
+  --pedra-2: #253246;
+  --pedra-3: #31425b;
+  --linha: #3b4d68;
+  --luz: #e9eef5;
+  --neblina: #a4b4c8;
+  --latao: #d3a94d;
+  --latao-fundo: #3a3220;
+  --verdete: #55baa6;
+  --verdete-fundo: #123a33;
+  --rubi: #e0607a;
+  --serifa: "Fraunces", Georgia, serif;
+  --texto: "Atkinson Hyperlegible", system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--pedra);
+  color: var(--luz);
+  font: 1rem/1.5 var(--texto);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+h1, h2, h3 { font-family: var(--serifa); font-weight: 700; line-height: 1.2; margin: 0 0 0.5rem; }
+h2 { font-size: 1.4rem; }
+h3 { font-size: 1.1rem; margin-top: 1.5rem; }
+p { margin: 0 0 0.75rem; }
+button, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--latao); outline-offset: 2px; }
+
+.carregando, .mudo { color: var(--neblina); }
+.pequeno { font-size: 0.875rem; }
+.erro { color: var(--rubi); }
+.aviso { background: var(--latao-fundo); border-left: 4px solid var(--latao); padding: 0.6rem 0.8rem; border-radius: 4px; }
+.vazio { border: 1px dashed var(--linha); border-radius: 10px; padding: 1rem 1.1rem; color: var(--neblina); }
+.vazio h2 { color: var(--luz); }
+
+/* ---- botões e campos ---- */
+button { cursor: pointer; border: 0; background: none; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.primario, .secundario {
+  min-height: 48px; padding: 0.6rem 1.1rem; border-radius: 10px; font-weight: 700;
+}
+.primario { background: var(--verdete); color: #0b2620; }
+.secundario { background: var(--pedra-3); border: 1px solid var(--linha); }
+.link { color: var(--neblina); text-decoration: underline; padding: 0.5rem 0; min-height: 44px; }
+.formulario { display: grid; gap: 0.9rem; margin: 1rem 0; }
+.formulario label { display: grid; gap: 0.3rem; color: var(--neblina); font-size: 0.95rem; }
+.formulario.em-linha { grid-template-columns: 1fr auto; align-items: end; }
+input, textarea {
+  width: 100%; min-height: 48px; padding: 0.55rem 0.75rem; border-radius: 8px;
+  background: var(--pedra-2); border: 1px solid var(--linha); color: var(--luz);
+}
+.duplo { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.75rem; align-items: end; }
+
+/* ---- entrada ---- */
+.entrada, .pagina { max-width: 34rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+.marca { font-size: clamp(3.2rem, 14vw, 5rem); letter-spacing: -0.02em; margin: 3rem 0 0.25rem; color: var(--latao); }
+.marca.pequena { font-size: 1.6rem; margin: 0; }
+.lead { font-size: 1.15rem; color: var(--neblina); }
+
+/* ---- topo e campanha ---- */
+.topo { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.andar {
+  font-family: var(--serifa); font-weight: 700; color: var(--latao);
+  border: 1px solid var(--latao); border-radius: 4px 4px 14px 14px; padding: 0.2rem 0.8rem;
+}
+.campanha { max-width: 40rem; margin: 0 auto; padding: 0.75rem 1.25rem 6rem; }
+.titulo-campanha { font-size: 1.9rem; margin: 0.25rem 0 1rem; }
+.abas {
+  position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: flex-start; overflow-x: auto;
+  background: var(--pedra-2); border-top: 1px solid var(--linha); padding-bottom: env(safe-area-inset-bottom);
+}
+.abas button { flex: 1 0 auto; min-width: 5.4rem; padding: 0 0.8rem; min-height: 56px; color: var(--neblina); font-size: 0.9rem; }
+.abas button[aria-current="page"] { color: var(--latao); font-weight: 700; box-shadow: inset 0 3px 0 var(--latao); }
+
+.lista-campanhas { list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; gap: 0.6rem; }
+.lista-campanhas button {
+  width: 100%; text-align: left; padding: 0.9rem 1rem; border-radius: 10px;
+  background: var(--pedra-2); border: 1px solid var(--linha); display: grid; gap: 0.1rem;
+}
+.lista-campanhas .nome { font-family: var(--serifa); font-size: 1.2rem; font-weight: 700; }
+.lista-campanhas .meta { color: var(--neblina); font-size: 0.9rem; }
+
+/* ---- livro de atributos: linhas, sem cartões ---- */
+.livro { list-style: none; padding: 0; margin: 1rem 0; border-top: 1px solid var(--linha); }
+.linha-atributo {
+  width: 100%; display: flex; align-items: center; gap: 0.9rem; text-align: left;
+  padding: 0.7rem 0.25rem; min-height: 64px; border-bottom: 1px solid var(--linha);
+}
+.linha-atributo.estatica { cursor: default; }
+.linha-atributo.coluna { flex-wrap: wrap; }
+.linha-atributo .info { flex: 1; display: grid; }
+.linha-atributo small { color: var(--neblina); font-size: 0.85rem; line-height: 1.3; }
+.valores { display: flex; align-items: baseline; gap: 0.6rem; }
+.valor { font-family: var(--serifa); font-size: 1.6rem; font-weight: 700; }
+.mod { color: var(--latao); font-weight: 700; min-width: 2.2rem; text-align: right; }
+.mais { width: 44px; height: 44px; border-radius: 50%; background: var(--verdete-fundo); border: 1px solid var(--verdete); color: var(--verdete); font-size: 1.4rem; line-height: 1; }
+.enviar { display: flex; gap: 0.5rem; width: 100%; }
+.enviar input { max-width: 7rem; }
+
+/* ---- distribuição: pedras na bandeja e encaixes ---- */
+.bandeja {
+  display: flex; flex-wrap: wrap; gap: 0.6rem; padding: 0.9rem; margin: 1rem 0;
+  min-height: 5.2rem; align-items: center; border-radius: 12px; background: var(--pedra-2); border: 1px solid var(--linha);
+}
+.pedra {
+  width: 56px; height: 56px; border-radius: 14px 14px 18px 18px; background: var(--pedra-3);
+  border: 1px solid var(--linha); border-bottom-width: 4px; font-family: var(--serifa); font-size: 1.5rem; font-weight: 700;
+  transition: transform 160ms ease, background 160ms ease;
+}
+.pedra[aria-pressed="true"] { background: var(--latao); color: #2b2210; border-color: var(--latao); transform: translateY(-6px); }
+.encaixe {
+  width: 52px; height: 52px; border-radius: 12px; display: grid; place-items: center; flex: none;
+  border: 2px dashed var(--linha); font-family: var(--serifa); font-size: 1.4rem; font-weight: 700;
+}
+.encaixe.cheio { border: 1px solid var(--latao); border-bottom-width: 4px; background: var(--latao-fundo); color: var(--latao); }
+.rodape-fixo {
+  position: sticky; bottom: 56px; background: var(--pedra); padding: 0.75rem 0 0.5rem; margin-top: 0.5rem;
+  border-top: 1px solid var(--linha); display: grid; gap: 0.5rem;
+}
+
+/* ---- ficha pronta ---- */
+.nome-personagem { font-size: 2rem; margin-bottom: 0.1rem; }
+.barras { display: grid; gap: 0.5rem; margin: 1rem 0; }
+.barra { display: grid; grid-template-columns: 3.2rem 1fr 3rem; align-items: center; gap: 0.6rem; }
+.barra .rotulo { color: var(--neblina); font-size: 0.9rem; }
+.barra .numero { text-align: right; font-weight: 700; }
+.trilho { height: 12px; border-radius: 6px; background: var(--pedra-3); overflow: hidden; }
+.enchimento { display: block; height: 100%; border-radius: 6px; transition: width 300ms ease; }
+.enchimento.vida { background: var(--rubi); }
+.enchimento.mana { background: #6aa4f0; }
+.convite { display: flex; align-items: center; gap: 0.75rem; }
+.convite code { font-family: var(--serifa); font-size: 1.6rem; letter-spacing: 0.12em; color: var(--latao); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pedra, .enchimento { transition: none; }
+}
+
+/* ---- mochila ---- */
+.carga { display: grid; grid-template-columns: 1fr auto; gap: 0.3rem 0.75rem; align-items: center; margin: 0.5rem 0; }
+.carga .trilho { grid-column: 1 / -1; }
+.enchimento.alerta { background: var(--latao); }
+.chip {
+  display: inline-block; padding: 0.35rem 0.8rem; border-radius: 999px; min-height: 36px;
+  background: var(--pedra-3); border: 1px solid var(--linha); font-size: 0.9rem;
+}
+.chip[aria-pressed="true"] { background: var(--verdete-fundo); border-color: var(--verdete); color: var(--verdete); }
+.chip.gasto { text-decoration: line-through; opacity: 0.5; }
+.aviso-chip { background: var(--latao-fundo); border-color: var(--latao); color: var(--latao); }
+.escolha { display: flex; flex-wrap: wrap; gap: 0.5rem; width: 100%; padding: 0.25rem 0 0.5rem; }
+select {
+  width: 100%; min-height: 48px; padding: 0.55rem 0.75rem; border-radius: 8px;
+  background: var(--pedra-2); border: 1px solid var(--linha); color: var(--luz);
+}
+
+/* ---- combate ---- */
+.ordem { list-style: none; padding: 0; margin: 1rem 0; border-top: 1px solid var(--linha); }
+.ordem li { border-bottom: 1px solid var(--linha); }
+.ordem li > button { width: 100%; display: flex; align-items: center; gap: 0.8rem; text-align: left; padding: 0.7rem 0.4rem; min-height: 64px; }
+.ordem .ini { font-family: var(--serifa); font-size: 1.4rem; font-weight: 700; color: var(--neblina); min-width: 2rem; text-align: center; }
+.ordem .info { flex: 1; display: grid; }
+.ordem small { color: var(--neblina); }
+.ordem li.vez { background: var(--latao-fundo); box-shadow: inset 4px 0 0 var(--latao); }
+.ordem li.alvo > button { outline: 2px solid var(--verdete); outline-offset: -2px; border-radius: 6px; }
+.ordem li.morto { opacity: 0.45; }
+.acoes { margin: 1rem 0; padding: 0.25rem 0 0.5rem; border-top: 1px solid var(--linha); }
+.acoes .primario { width: 100%; margin: 0.5rem 0; }
+.registro { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
+.registro li { padding: 0.45rem 0.7rem; border-left: 3px solid var(--linha); color: var(--neblina); }
+.registro li:first-child { color: var(--luz); border-left-color: var(--latao); }
+
+/* ---- ferramentas do mestre ---- */
+.sub-abas { display: flex; gap: 0.25rem; margin: 0.75rem 0 1rem; border-bottom: 1px solid var(--linha); overflow-x: auto; }
+.sub-abas button { padding: 0.6rem 0.9rem; min-height: 44px; color: var(--neblina); white-space: nowrap; }
+.sub-abas button[aria-current="page"] { color: var(--latao); font-weight: 700; box-shadow: inset 0 -3px 0 var(--latao); }
+.sem-margem { margin-top: 0.25rem; font-size: 1.4rem; }
+.escolha-itens { border: 1px solid var(--linha); border-radius: 8px; padding: 0.5rem 0.75rem; }
+.escolha-itens legend { color: var(--neblina); padding: 0 0.4rem; }
+
+/* ---- habilidades ---- */
+.habilidade { display: grid; gap: 0.5rem; padding: 0.9rem 0.25rem; border-bottom: 1px solid var(--linha); }
+.topo-hab { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.topo-hab strong { font-family: var(--serifa); font-size: 1.15rem; }
+.oferta { display: grid; gap: 0.6rem; padding: 0.9rem 0.25rem; border-bottom: 1px solid var(--linha); }
+.oferta > strong, .oferta > small { display: block; }
+.oferta small, .habilidade small { color: var(--neblina); }
+.opcao {
+  display: grid; gap: 0.1rem; text-align: left; padding: 0.65rem 0.9rem; border-radius: 10px;
+  background: var(--pedra-2); border: 1px solid var(--linha); min-height: 56px; flex: 1 1 14rem;
+}
+.opcao[aria-pressed="true"] { border-color: var(--verdete); background: var(--verdete-fundo); }
+.opcao small { color: var(--neblina); font-size: 0.85rem; }
+.grupo h4 { font-family: var(--serifa); margin: 1rem 0 0.25rem; color: var(--latao); }
+.lista-simples { margin: 0 0 0.5rem; padding-left: 1.1rem; color: var(--luz); }
+.previa { background: var(--pedra-2); border-left: 4px solid var(--verdete); border-radius: 4px; padding: 0.6rem 0.8rem; margin: 0.75rem 0; }
+.marcar { display: flex !important; align-items: center; gap: 0.5rem; }
+.marcar input { width: auto; min-height: 0; }
+
+/* ---- biblioteca ---- */
+.grade-atributos { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.2rem, 1fr)); gap: 0.6rem; }
+.grade-atributos label { gap: 0.15rem; }
+.grade-atributos input { text-align: center; }
+
+/* ---- dados ---- */
+.resultado { margin: 1rem 0; }
+.resultado-grande { font-family: var(--serifa); font-size: 3.4rem; font-weight: 700; line-height: 1; margin: 0 0 0.4rem; color: var(--latao); }
+.ajuda { margin: 0.75rem 0; }
+.ajuda summary { cursor: pointer; color: var(--neblina); min-height: 44px; display: flex; align-items: center; }
+code { font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; background: var(--pedra-3); padding: 0.05rem 0.35rem; border-radius: 4px; font-size: 0.9em; }

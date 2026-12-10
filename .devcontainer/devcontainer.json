@@ -1,0 +1,15 @@
+{
+  "name": "Torre",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "postCreateCommand": "cd web && npm install",
+  "forwardPorts": [5173],
+  "portsAttributes": {
+    "5173": { "label": "Site da Torre", "onAutoForward": "openBrowser" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["denoland.vscode-deno"],
+      "settings": { "deno.enable": false }
+    }
+  }
+}

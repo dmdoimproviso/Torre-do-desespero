@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "strict": true,
+    "types": ["node"],
+    "skipLibCheck": true
+  },
+  "include": ["_shared/db.ts", "_shared/erros.ts", "_shared/tipos.ts", "_shared/servicos/**/*.ts", "tests/**/*.ts"]
+}

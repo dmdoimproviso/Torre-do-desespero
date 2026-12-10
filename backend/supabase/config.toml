@@ -1,0 +1,59 @@
+# Configuração mínima do Supabase CLI para este projeto.
+# O resto usa os padrões da CLI. Se a CLI reclamar deste arquivo, apague-o e rode: npx supabase init
+project_id = "torre"
+
+# As funções conferem o usuário sozinhas (401 sem login válido); por isso a checagem extra da plataforma fica desligada.
+
+[functions.criar-personagem]
+verify_jwt = false
+
+[functions.atributos]
+verify_jwt = false
+
+[functions.inventario]
+verify_jwt = false
+
+[functions.modificadores]
+verify_jwt = false
+
+[functions.penalidades]
+verify_jwt = false
+
+[functions.andar]
+verify_jwt = false
+
+[functions.coletar]
+verify_jwt = false
+
+[functions.desfazer]
+verify_jwt = false
+
+[functions.rolar]
+verify_jwt = false
+
+[functions.usar-habilidade]
+verify_jwt = false
+
+[functions.atacar]
+verify_jwt = false
+
+[functions.combate]
+verify_jwt = false
+
+[functions.descansar]
+verify_jwt = false
+
+[functions.loja]
+verify_jwt = false
+
+[functions.melhorias]
+verify_jwt = false
+
+[functions.estudar]
+verify_jwt = false
+
+[functions.classes]
+verify_jwt = false
+
+[functions.especializacoes]
+verify_jwt = false

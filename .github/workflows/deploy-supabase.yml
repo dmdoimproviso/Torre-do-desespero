@@ -1,0 +1,41 @@
+name: Publicar no Supabase
+
+# Aplica as migrações e publica as funções quando algo muda em backend/.
+# Precisa dos segredos SUPABASE_ACCESS_TOKEN, SUPABASE_DB_PASSWORD e SUPABASE_PROJECT_ID (veja docs/github.md).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - ".github/workflows/deploy-supabase.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: supabase-deploy
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Ligar ao projeto
+        run: supabase link --project-ref "$SUPABASE_PROJECT_ID"
+      - name: Aplicar as migrações
+        run: supabase db push --yes
+      - name: Publicar as funções
+        run: |
+          for f in criar-personagem atributos inventario modificadores penalidades andar coletar desfazer rolar usar-habilidade atacar combate descansar loja melhorias estudar classes especializacoes; do
+            supabase functions deploy "$f" --no-verify-jwt
+          done
