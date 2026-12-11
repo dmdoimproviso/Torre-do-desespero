@@ -87,7 +87,7 @@ Troque `SEU-PROJECT-REF` pelo código anotado. Quando pedir, digite a **senha do
 npx supabase db push --remote
 ```
 
-O `--remote` é obrigatório: sem ele, a CLI tenta o banco local (Docker) e falha com `ECONNREFUSED 127.0.0.1:54322`. A CLI lista as 8 migrações (de `20261017000100_esquema` até `20261017000800_realtime_biblioteca`) e pergunta se pode aplicar. Responda `Y`.
+O `--remote` é obrigatório: sem ele, a CLI tenta o banco local (Docker) e falha com `ECONNREFUSED 127.0.0.1:54322`. A CLI lista as 9 migrações (de `20261017000100_esquema` até `20261017000900_corrige_recursao_biblioteca`) e pergunta se pode aplicar. Responda `Y`.
 
 **Como saber que deu certo:** termina com algo como "Finished supabase db push". No painel do Supabase, em **Table Editor**, devem aparecer tabelas como `campanhas`, `personagens`, `itens`, `biblioteca`, `eventos`.
 

@@ -39,7 +39,9 @@ export function servir(handler: (ctx: Contexto) => Promise<unknown>): void {
       const codigo = (e as { code?: string }).code;
       if (codigo === "40001") return json({ erro: "O combate mudou enquanto você agia. Tente de novo." }, 409);
       console.error(e);
-      return json({ erro: "Erro interno." }, 500);
+      // Durante os testes, o motivo real vai junto na resposta para aparecer na tela. Tire o "detalhe" quando o sistema estiver estável.
+      const detalhe = e instanceof Error ? e.message : String(e);
+      return json({ erro: "Erro interno.", detalhe }, 500);
     }
   });
 }

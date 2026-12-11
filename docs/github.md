@@ -99,7 +99,7 @@ Antes disso, crie o projeto no Supabase (passo 3 do `docs/passo-a-passo.md`) e a
    | `VITE_SUPABASE_URL` | `https://SEU-REF.supabase.co` |
    | `VITE_SUPABASE_ANON_KEY` | a chave `sb_publishable_...` (ou a anon antiga) |
 
-5. Vá em **Actions**, escolha **Publicar no Supabase** e clique em **Run workflow**. Ele aplica as 8 migrações e publica as 18 funções. Se você já tinha feito isso pela linha de comando, ele só confirma que não há nada novo.
+5. Vá em **Actions**, escolha **Publicar no Supabase** e clique em **Run workflow**. Ele aplica as 9 migrações e publica as 18 funções. Se você já tinha feito isso pela linha de comando, ele só confirma que não há nada novo.
 6. No Supabase, desligue **Confirm email** em Authentication (veja o passo 7 do `docs/passo-a-passo.md`) para poder testar com contas falsas.
 
 A partir daí, **todo envio que mudar algo em `backend/` publica sozinho**.

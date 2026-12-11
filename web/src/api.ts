@@ -57,7 +57,7 @@ export async function chamar<T>(funcao: string, corpo: Record<string, unknown>):
     let mensagem = error.message;
     try {
       const resposta = await (error as { context?: Response }).context?.json();
-      if (resposta?.erro) mensagem = resposta.erro;
+      if (resposta?.erro) mensagem = resposta.detalhe ? `${resposta.erro} ${resposta.detalhe}` : resposta.erro;
     } catch {
       /* mantém a mensagem original */
     }

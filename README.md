@@ -1,46 +1,32 @@
-# Torre
+# torre-rules
 
-Mesa online de RPG (sistema "Torre", d20, andares): mestre e jogadores, ficha, habilidades por termos, combate em tempo real, itens, loja, coleta, dados e chat.
+Motor de regras do RPG da Torre, em TypeScript puro (sem dependências de runtime).
+Roda igual no servidor (autoridade) e no cliente (prévias). Cada módulo corresponde a uma seção da especificação (8.x).
 
-```
-backend/supabase/   banco (migrações SQL) e funções do servidor (Supabase Edge Functions)
-web/                o site (React + TypeScript + Vite)
-rules/              o motor de regras em TypeScript (fonte; backend e site usam cópias compiladas)
-docs/               guias
-scripts/            utilitários
-.github/workflows/  testes e publicações automáticas
-```
+| Módulo | Conteúdo |
+| --- | --- |
+| `core` | mod por andar, chance, crítico, vantagem, CD relativa e de efeito |
+| `atributos` | rolagem `11#5d4dl1` e distribuição |
+| `status` | vida, mana, esquiva, carga, deslocamento, iniciativa |
+| `combate` | redução `R/(R+K)`, dano final, dano dividido, elementos, cobertura, alcance |
+| `equipamentos` | dados e melhorias de armas, armadura por peças e por rank, slots |
+| `termos` + `habilidades` | construtor por termos: validação, poder, dano, mana, classificação, marcas de contexto |
+| `upgrades` | melhorias de habilidade (potência e eficiência), mínimos por força e recomendações |
+| `ataque` | ataque básico: mão limpa (1d4 × FOR ÷ 10), atributo do teste e marcas de contexto |
+| `requisitos` | requisitos informativos de classe |
+| `modificadores` | buffs, debuffs e regras que alteram atributos, com prazo |
+| `coleta` | coleta de matéria-prima por raridade e experiência no ofício |
+| `rolagem` | fórmulas de dados (NdM, manter e descartar, explosão, rerrolagem, contagem de sucessos, contas, funções, repetição `N#` e `@variáveis`) e o teste d20 com a conta aberta |
+| `regeneracao` | combate e fora de combate (hora a hora, Ferido) |
+| `tempo` | relógio, modos de cena, visibilidade (o servidor decide o que o cliente vê) |
+| `progressao` | marcas, nível, maestria, objetivos, especializações |
+| `economia` | preços, venda, negociação, materiais por raridade |
+| `desespero` | escala de monstros, instabilidade, morte, penalidades |
 
-## Guias
-
-- **[docs/github.md](docs/github.md):** subir para o GitHub, publicar no Supabase e no GitHub Pages, ou rodar no Codespaces.
-- **[docs/passo-a-passo.md](docs/passo-a-passo.md):** criar o projeto no Supabase e rodar tudo no seu computador.
-
-## Início rápido (no seu computador)
-
-Precisa de Node 22 e de um projeto no Supabase.
-
-```
-cd backend
-npx supabase login
-npx supabase link --project-ref SEU-REF
-npx supabase db push --remote
-# publicar as funções: veja o passo 6 de docs/passo-a-passo.md
-
-cd ../web
+```bash
 npm install
-cp .env.example .env.local     # preencha a URL e a chave
-npm run dev
+npm test      # compila e roda 62 testes (node:test)
 ```
 
-## Testes
-
-```
-cd rules && npm install && npm test
-cd backend/supabase/functions && npm install && npm run typecheck && npm test
-cd web && npm install && npm test && npm run build
-```
-
-## Estado
-
-Código escrito e testado com bancos simulados. O SQL, as funções e as automações ainda não rodaram num Supabase real. Os erros que aparecerem nos primeiros testes são esperados.
+Os números (tetos de tier, taxas, preços) são pontos de partida, para calibrar no simulador.
+Próximo passo planejado: dados de conteúdo em JSON (listas base do andar 0) e o simulador de encontros.
