@@ -175,7 +175,9 @@ Quando eu entregar atualizações em `.zip`, copie os arquivos novos por cima da
 | `git push` pede senha e rejeita | O GitHub não aceita a senha da conta | Use `gh auth login` ou um token pessoal |
 | Fiz `git push` e deu "rejected" ou "non-fast-forward" | Criou o repositório com README | Apague e recrie vazio, ou rode `git pull origin main --rebase` e envie de novo |
 | **Publicar no Supabase** falha em "Ligar ao projeto" | Segredo faltando ou token sem permissão | Confira os 3 segredos e gere um token novo |
-| **Publicar no Supabase** falha em "Aplicar as migrações" | Erro de SQL numa migração | Abra o log e me envie o erro |
+| **Publicar no Supabase** falha em "Aplicar as migrações" com `ECONNREFUSED 127.0.0.1:54322` | Faltou `--remote` no comando | Já corrigido no fluxo desta versão: use `supabase db push --yes --remote` |
+| **Publicar no Supabase** falha em "Publicar as funções" com "Confirmation required" | Faltou `--yes` no deploy | Já corrigido nesta versão: `supabase functions deploy NOME --no-verify-jwt --yes` |
+| **Publicar no Supabase** falha em "Aplicar as migrações" com erro de SQL | Erro numa migração | Abra o log e me envie o erro |
 | **Testes**, job **Site**, passo `npm run build` falha | Erro de tipos que nunca foi conferido | Me envie o texto do erro |
 | **Publicar o site** falha em "configure-pages" | Pages não está em "GitHub Actions" ou repositório privado no plano gratuito | Seção 5, passo 1; ou torne o repositório público |
 | Site abre em branco | Variáveis `VITE_...` ausentes ou erradas | Confira as variáveis e rode **Publicar o site** de novo |

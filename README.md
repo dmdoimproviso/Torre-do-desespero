@@ -24,7 +24,7 @@ Precisa de Node 22 e de um projeto no Supabase.
 cd backend
 npx supabase login
 npx supabase link --project-ref SEU-REF
-npx supabase db push
+npx supabase db push --remote
 # publicar as funções: veja o passo 6 de docs/passo-a-passo.md
 
 cd ../web

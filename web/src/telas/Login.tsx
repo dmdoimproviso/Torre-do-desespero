@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { mensagemDe, supabase } from "../api";
+import { hostDoServidor, mensagemDe, servidorConfigurado, supabase, usandoValoresDeExemplo } from "../api";
 
 export default function Login() {
   const [criando, setCriando] = useState(false);
@@ -35,6 +35,11 @@ export default function Login() {
   return (
     <main className="entrada">
       <h1 className="marca">Torre</h1>
+      {!servidorConfigurado && (
+        <p className="erro" role="alert">
+          {usandoValoresDeExemplo ? "O site ainda está com os valores de exemplo do .env.example (SEU-PROJETO e SUA-CHAVE-ANON). Troque pelos dados reais do seu projeto." : "O site não está configurado para falar com o Supabase."} Confira a URL (formato https://SEU-REF.supabase.co) e a chave no arquivo .env.local, e reinicie o site. Se o site está no GitHub Pages, confira as variáveis VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY em Settings, Secrets and variables, Actions, aba Variables, e publique de novo.
+        </p>
+      )}
       <p className="lead">{criando ? "Crie sua conta para jogar ou mestrar." : "Entre para continuar sua campanha."}</p>
       <form onSubmit={enviar} className="formulario">
         {criando && (
@@ -58,6 +63,7 @@ export default function Login() {
       <button className="link" onClick={() => { setCriando(!criando); setErro(""); setAviso(""); }}>
         {criando ? "Já tenho conta" : "Ainda não tenho conta"}
       </button>
+      <p className="mudo pequeno">Servidor: {hostDoServidor || "não configurado"}</p>
     </main>
   );
 }

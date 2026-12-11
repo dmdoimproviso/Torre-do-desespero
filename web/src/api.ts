@@ -1,7 +1,18 @@
 import { createClient } from "@supabase/supabase-js";
 import type { Especializacao } from "./regras/index.js";
 
-export const supabase = createClient(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_ANON_KEY);
+import { ehErroDeRede, ehValorDeExemplo, limparValor, textoDeErroDeRede, urlValida } from "./rede.ts";
+
+const urlDoServidor = limparValor(import.meta.env.VITE_SUPABASE_URL);
+const chaveDoServidor = limparValor(import.meta.env.VITE_SUPABASE_ANON_KEY);
+
+/** Falso quando o .env.local (ou as variáveis do GitHub) estão ausentes ou com o endereço errado. */
+export const usandoValoresDeExemplo = ehValorDeExemplo(urlDoServidor, chaveDoServidor);
+export const servidorConfigurado = urlValida(urlDoServidor) && chaveDoServidor.length > 20 && !usandoValoresDeExemplo;
+export const hostDoServidor = ((): string => { try { return new URL(urlDoServidor).host; } catch { return ""; } })();
+
+// Com valores vazios o createClient quebra a página inteira; com estes provisórios a tela abre e explica o problema.
+export const supabase = createClient(urlDoServidor || "https://nao-configurado.supabase.co", chaveDoServidor || "chave-nao-configurada");
 
 export type Papel = "mestre" | "co_mestre" | "jogador" | "observador";
 export const ehMestre = (p: Papel): boolean => p === "mestre" || p === "co_mestre";
@@ -55,7 +66,10 @@ export async function chamar<T>(funcao: string, corpo: Record<string, unknown>):
   return data as T;
 }
 
-export const mensagemDe = (e: unknown): string => (e instanceof Error ? e.message : "Algo deu errado. Tente de novo.");
+export const mensagemDe = (e: unknown): string => {
+  if (!(e instanceof Error)) return "Algo deu errado. Tente de novo.";
+  return ehErroDeRede(e.message) ? textoDeErroDeRede(hostDoServidor) : e.message;
+};
 
 export interface ItemFicha {
   id: string;

@@ -84,14 +84,14 @@ Troque `SEU-PROJECT-REF` pelo código anotado. Quando pedir, digite a **senha do
 ## 5. Criar as tabelas (as migrações)
 
 ```
-npx supabase db push
+npx supabase db push --remote
 ```
 
-A CLI lista as 8 migrações (de `20261017000100_esquema` até `20261017000800_realtime_biblioteca`) e pergunta se pode aplicar. Responda `Y`.
+O `--remote` é obrigatório: sem ele, a CLI tenta o banco local (Docker) e falha com `ECONNREFUSED 127.0.0.1:54322`. A CLI lista as 8 migrações (de `20261017000100_esquema` até `20261017000800_realtime_biblioteca`) e pergunta se pode aplicar. Responda `Y`.
 
 **Como saber que deu certo:** termina com algo como "Finished supabase db push". No painel do Supabase, em **Table Editor**, devem aparecer tabelas como `campanhas`, `personagens`, `itens`, `biblioteca`, `eventos`.
 
-**Se der erro:** a CLI mostra o nome do arquivo e a linha do problema. As migrações aplicadas antes do erro ficam gravadas. Me envie a mensagem completa; depois de corrigido o arquivo, rode `npx supabase db push` de novo e ele continua de onde parou.
+**Se der erro:** a CLI mostra o nome do arquivo e a linha do problema. As migrações aplicadas antes do erro ficam gravadas. Me envie a mensagem completa; depois de corrigido o arquivo, rode `npx supabase db push --remote` de novo e ele continua de onde parou.
 
 ---
 
@@ -101,19 +101,19 @@ Ainda dentro de `backend`.
 
 **macOS ou Linux (bash):**
 ```
-for f in criar-personagem atributos inventario modificadores penalidades andar coletar desfazer rolar usar-habilidade atacar combate descansar loja melhorias estudar classes especializacoes; do npx supabase functions deploy $f --no-verify-jwt; done
+for f in criar-personagem atributos inventario modificadores penalidades andar coletar desfazer rolar usar-habilidade atacar combate descansar loja melhorias estudar classes especializacoes; do npx supabase functions deploy $f --no-verify-jwt --yes; done
 ```
 
 **Windows (PowerShell):**
 ```
-foreach ($f in "criar-personagem","atributos","inventario","modificadores","penalidades","andar","coletar","desfazer","rolar","usar-habilidade","atacar","combate","descansar","loja","melhorias","estudar","classes","especializacoes") { npx supabase functions deploy $f --no-verify-jwt }
+foreach ($f in "criar-personagem","atributos","inventario","modificadores","penalidades","andar","coletar","desfazer","rolar","usar-habilidade","atacar","combate","descansar","loja","melhorias","estudar","classes","especializacoes") { npx supabase functions deploy $f --no-verify-jwt --yes }
 ```
 
-Cada uma imprime "Deployed Function ...". São **18 funções**; leva alguns minutos.
+O `--yes` evita a pergunta de confirmação a cada função (sem ele, a CLI pede um "Y" 18 vezes; e em automações, como o GitHub Actions, falha com "Confirmation required"). Cada uma imprime "Deployed Function ...". São **18 funções**; leva alguns minutos.
 
 Sobre o `--no-verify-jwt`: o Supabase pode recusar o login do usuário antes de a função rodar quando o projeto usa as chaves de assinatura novas. As nossas funções conferem o usuário sozinhas (devolvem 401 "Não autenticado" sem login válido), então a verificação extra da plataforma é dispensável.
 
-Se a CLI reclamar que o **Docker não está rodando**, acrescente `--use-api` ao comando (`npx supabase functions deploy $f --no-verify-jwt --use-api`).
+Se a CLI reclamar que o **Docker não está rodando**, acrescente `--use-api` ao comando (`npx supabase functions deploy $f --no-verify-jwt --yes --use-api`).
 
 **Teste rápido** (troque `SEU-REF`):
 ```
@@ -208,11 +208,12 @@ Use **dois navegadores**: o normal (o mestre) e uma janela anônima (o jogador).
 |---|---|---|
 | Página em branco ou "Invalid API key" | `.env.local` errado ou site não reiniciado | Confira URL e chave, pare e rode `npm run dev` |
 | Cadastro "funciona" mas não entra | Confirmação de e-mail ligada | Passo 7 |
-| "new row violates row-level security" ao criar campanha | Migrações não aplicadas por inteiro | Rode `npx supabase db push` de novo e me envie o erro, se houver |
+| "new row violates row-level security" ao criar campanha | Migrações não aplicadas por inteiro | Rode `npx supabase db push --remote` de novo e me envie o erro, se houver |
 | "Failed to send a request to the Edge Function" ou 404 | Função não publicada ou nome trocado | Passo 6; confira a lista em Edge Functions |
 | 401 "Não autenticado" | Sessão vencida | Saia e entre de novo |
 | 401 "Invalid JWT" antes da função rodar | Função publicada sem `--no-verify-jwt` | Publique de novo com a flag |
 | Combate, loja ou chat não atualizam sozinhos | Tabela fora do tempo real | Passo 8 |
+| `ECONNREFUSED 127.0.0.1:54322` ou "Make sure Docker is running" | Faltou `--remote` | Use `npx supabase db push --remote` |
 | `db push` pede senha e falha | Senha do banco errada | Redefina em Project Settings, Database e rode `npx supabase link` de novo |
 | Porta 5173 ocupada | Outro programa usando | O Vite escolhe outra e mostra no terminal |
 
@@ -222,7 +223,7 @@ Se aparecer erro que não está aqui, me envie: o comando que você rodou, a men
 
 ## 12. Quando eu entregar atualizações
 
-- **Banco:** substitua a pasta `supabase` do backend pela nova e rode `npx supabase db push`; só as migrações novas são aplicadas.
+- **Banco:** substitua a pasta `supabase` do backend pela nova e rode `npx supabase db push --remote`; só as migrações novas são aplicadas.
 - **Funções:** rode de novo o passo 6 (ou só as funções que mudaram).
 - **Site:** substitua `src` e `test` (mantenha o seu `.env.local`), rode `npm install` se o `package.json` mudou.
 

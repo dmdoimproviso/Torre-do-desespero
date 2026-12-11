@@ -33,9 +33,9 @@ jobs:
       - name: Ligar ao projeto
         run: supabase link --project-ref "$SUPABASE_PROJECT_ID"
       - name: Aplicar as migrações
-        run: supabase db push --yes
+        run: supabase db push --yes --remote
       - name: Publicar as funções
         run: |
           for f in criar-personagem atributos inventario modificadores penalidades andar coletar desfazer rolar usar-habilidade atacar combate descansar loja melhorias estudar classes especializacoes; do
-            supabase functions deploy "$f" --no-verify-jwt
+            supabase functions deploy "$f" --no-verify-jwt --yes
           done
